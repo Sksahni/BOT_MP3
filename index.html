@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOT MP3 - Free Online Audio Tools | 3D Audio, Bass Boost, 8D Audio & More</title>
+    <meta name="description" content="Free online audio processing tools. Apply 3D Audio, Bass Booster, 8D Audio, Slowed + Reverb, BPM Detection, and more. No signup required.">
+    <meta name="keywords" content="audio tools, mp3 editor, bass booster, 8D audio, 3D audio, slowed reverb, BPM detector, audio converter, waveform, spectrogram">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="BOT MP3 - Free Online Audio Tools">
+    <meta property="og:description" content="Transform your audio with professional effects. 3D Audio, Bass Boost, 8D Audio, and more.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"BOT MP3","description":"Free online audio processing tools","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+    <style>
+        :root {
+            --bg: #07070d;
+            --bg2: #0c0c16;
+            --card: #111120;
+            --card-hover: #181830;
+            --border: #1c1c35;
+            --accent: #e8a020;
+            --accent-hover: #cc8a12;
+            --accent-glow: rgba(232,160,32,0.12);
+            --accent-glow-strong: rgba(232,160,32,0.25);
+            --text: #e4e4ec;
+            --text-muted: #6a6a82;
+            --success: #34d399;
+            --error: #f87171;
+            --radius: 14px;
+            --radius-sm: 8px;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        ::selection { background: var(--accent); color: #000; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        header {
+            position: fixed; top:0; left:0; right:0; z-index:100;
+            background: rgba(7,7,13,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            height: 64px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo {
+            font-size: 1.4rem; font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo i { font-size: 1.2rem; }
+        .logo span { color: var(--text); font-weight: 400; opacity: 0.6; font-size: 0.85rem; margin-left: 4px; }
+        nav { display: flex; gap: 2rem; }
+        nav a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+            font-weight: 500; transition: color 0.3s;
+        }
+        nav a:hover { color: var(--accent); }
+
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            padding: 100px 2rem 60px;
+            overflow: hidden;
+        }
+        #hero-canvas {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            opacity: 0.35; pointer-events: none;
+        }
+        .hero-orb {
+            position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+        }
+        .hero-orb-1 {
+            width: 400px; height: 400px; background: rgba(232,160,32,0.08);
+            top: 10%; left: -5%; animation: orbFloat1 12s ease-in-out infinite;
+        }
+        .hero-orb-2 {
+            width: 300px; height: 300px; background: rgba(232,100,32,0.06);
+            bottom: 10%; right: -5%; animation: orbFloat2 15s ease-in-out infinite;
+        }
+        @keyframes orbFloat1 {
+            0%,100% { transform: translate(0,0); }
+            50% { transform: translate(40px, 30px); }
+        }
+        @keyframes orbFloat2 {
+            0%,100% { transform: translate(0,0); }
+            50% { transform: translate(-30px, -40px); }
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-glow); border: 1px solid rgba(232,160,32,0.2);
+            color: var(--accent); font-size: 0.8rem; font-weight: 600;
+            padding: 6px 16px; border-radius: 100px; margin-bottom: 24px;
+            letter-spacing: 0.5px; text-transform: uppercase;
+        }
+        .hero-badge i { font-size: 0.7rem; }
+        h1 {
+            font-size: clamp(2.8rem, 7vw, 4.5rem);
+            font-weight: 700; line-height: 1.1;
+            letter-spacing: -2px; margin-bottom: 20px;
+        }
+        h1 .accent { color: var(--accent); }
+        .hero-sub {
+            font-size: 1.15rem; color: var(--text-muted);
+            max-width: 520px; margin: 0 auto 36px; font-weight: 300;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--accent); color: #000; font-weight: 600;
+            font-size: 1rem; padding: 14px 32px; border-radius: 100px;
+            text-decoration: none; border: none; cursor: pointer;
+            transition: all 0.3s; font-family: inherit;
+        }
+        .hero-cta:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,160,32,0.3); }
+        .hero-stats {
+            display: flex; gap: 48px; margin-top: 56px;
+            justify-content: center;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-num { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+        .hero-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .section-title {
+            text-align: center; margin-bottom: 48px;
+        }
+        .section-title h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700; letter-spacing: -1px; margin-bottom: 12px;
+        }
+        .section-title p { color: var(--text-muted); font-size: 1rem; max-width: 500px; margin: 0 auto; }
+
+        #tools { padding: 80px 2rem 100px; max-width: 1200px; margin: 0 auto; }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .tool-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+            position: relative; overflow: hidden;
+        }
+        .tool-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: var(--accent);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.35s;
+        }
+        .tool-card:hover::before { transform: scaleX(1); }
+        .tool-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(232,160,32,0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 60px var(--accent-glow);
+        }
+        .tool-card-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: var(--accent-glow);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 18px; font-size: 1.2rem; color: var(--accent);
+            transition: all 0.35s;
+        }
+        .tool-card:hover .tool-card-icon {
+            background: var(--accent-glow-strong);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .tool-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.3px; }
+        .tool-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+        .tool-card-tag {
+            display: inline-block; margin-top: 14px;
+            font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.8px; color: var(--accent); opacity: 0.7;
+        }
+
+        #how-it-works {
+            padding: 80px 2rem; max-width: 900px; margin: 0 auto;
+            border-top: 1px solid var(--border);
+        }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+        .step {
+            text-align: center; padding: 24px 16px;
+        }
+        .step-num {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: var(--accent-glow); border: 1px solid rgba(232,160,32,0.2);
+            display: inline-flex; align-items: center; justify-content: center;
+            font-weight: 700; color: var(--accent); font-size: 1.1rem;
+            margin-bottom: 16px;
+        }
+        .step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+        .step p { font-size: 0.85rem; color: var(--text-muted); }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 2rem; text-align: center;
+            color: var(--text-muted); font-size: 0.85rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        #modal-overlay {
+            position: fixed; inset: 0; z-index: 200;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s;
+            padding: 20px;
+        }
+        #modal-overlay.active { opacity: 1; pointer-events: all; }
+        #modal {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            width: 100%; max-width: 560px;
+            max-height: 90vh; overflow-y: auto;
+            padding: 32px;
+            transform: translateY(30px) scale(0.96);
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            position: relative;
+        }
+        #modal-overlay.active #modal { transform: translateY(0) scale(1); }
+        #modal-close {
+            position: absolute; top: 16px; right: 16px;
+            background: none; border: none; color: var(--text-muted);
+            font-size: 1.2rem; cursor: pointer; width: 36px; height: 36px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        #modal-close:hover { background: var(--card); color: var(--text); }
+        .modal-header { margin-bottom: 24px; }
+        .modal-header h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+        .modal-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 40px 24px; text-align: center;
+            cursor: pointer; transition: all 0.3s;
+            background: rgba(17,17,32,0.5);
+        }
+        .upload-area:hover, .upload-area.drag-over {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+        }
+        .upload-area i { font-size: 2rem; color: var(--accent); margin-bottom: 12px; display: block; }
+        .upload-area .upload-text { font-size: 0.95rem; font-weight: 500; margin-bottom: 4px; }
+        .upload-area .upload-hint { font-size: 0.8rem; color: var(--text-muted); }
+        .upload-area input { display: none; }
+
+        .audio-info {
+            display: none; background: var(--card);
+            border: 1px solid var(--border); border-radius: var(--radius-sm);
+            padding: 14px 18px; margin-top: 16px;
+            font-size: 0.85rem; color: var(--text-muted);
+            align-items: center; gap: 12px;
+        }
+        .audio-info.show { display: flex; }
+        .audio-info i { color: var(--accent); font-size: 1rem; }
+        .audio-info .file-name { color: var(--text); font-weight: 500; }
+
+        .waveform-wrap {
+            display: none; margin-top: 16px;
+            background: var(--card); border-radius: var(--radius-sm);
+            overflow: hidden; border: 1px solid var(--border);
+        }
+        .waveform-wrap.show { display: block; }
+        #waveform-canvas { width: 100%; height: 80px; display: block; }
+
+        .controls-area { display: none; margin-top: 20px; }
+        .controls-area.show { display: block; }
+        .control-group { margin-bottom: 16px; }
+        .control-group label {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.85rem; font-weight: 500; margin-bottom: 8px;
+        }
+        .control-group label span { color: var(--accent); font-weight: 600; }
+        .control-group select, .control-group input[type="range"] { width: 100%; }
+        .control-group select {
+            background: var(--card); border: 1px solid var(--border);
+            color: var(--text); padding: 10px 14px; border-radius: var(--radius-sm);
+            font-family: inherit; font-size: 0.9rem; cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a6a82' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center;
+        }
+        .control-group select:focus { outline: none; border-color: var(--accent); }
+        input[type="range"] {
+            -webkit-appearance: none; height: 6px;
+            background: var(--border); border-radius: 3px; outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px;
+            border-radius: 50%; background: var(--accent); cursor: pointer;
+            box-shadow: 0 0 10px rgba(232,160,32,0.4);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 18px; height: 18px; border-radius: 50%;
+            background: var(--accent); cursor: pointer; border: none;
+        }
+
+        .process-btn {
+            display: none; width: 100%; margin-top: 24px;
+            padding: 14px; border: none; border-radius: var(--radius-sm);
+            background: var(--accent); color: #000; font-weight: 700;
+            font-size: 1rem; cursor: pointer; font-family: inherit;
+            transition: all 0.3s; letter-spacing: 0.3px;
+        }
+        .process-btn.show { display: block; }
+        .process-btn:hover { background: var(--accent-hover); }
+        .process-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .progress-area { display: none; margin-top: 24px; }
+        .progress-area.show { display: block; }
+        .progress-bar-wrap {
+            background: var(--border); border-radius: 100px;
+            height: 8px; overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, var(--accent), #f0c040);
+            border-radius: 100px; width: 0%;
+            transition: width 0.3s ease;
+        }
+        .progress-label {
+            display: flex; justify-content: space-between;
+            font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;
+        }
+
+        .proc-visualizer {
+            display: none; margin-top: 16px;
+            background: var(--card); border-radius: var(--radius-sm);
+            overflow: hidden; border: 1px solid var(--border);
+        }
+        .proc-visualizer.show { display: block; }
+        #proc-canvas { width: 100%; height: 60px; display: block; }
+
+        .result-area { display: none; margin-top: 24px; text-align: center; }
+        .result-area.show { display: block; }
+        .result-image { margin-bottom: 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); max-width: 100%; }
+        .bpm-display {
+            font-size: 4rem; font-weight: 700; color: var(--accent);
+            line-height: 1; margin-bottom: 4px;
+        }
+        .bpm-label { font-size: 1rem; color: var(--text-muted); margin-bottom: 20px; }
+        .download-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--success); color: #000; font-weight: 700;
+            font-size: 0.95rem; padding: 14px 32px; border-radius: 100px;
+            text-decoration: none; border: none; cursor: pointer;
+            font-family: inherit; transition: all 0.3s;
+        }
+        .download-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(52,211,153,0.3); }
+        .reset-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: none; border: 1px solid var(--border);
+            color: var(--text-muted); font-weight: 500; font-size: 0.85rem;
+            padding: 10px 20px; border-radius: 100px; cursor: pointer;
+            font-family: inherit; margin-left: 12px; transition: all 0.3s;
+        }
+        .reset-btn:hover { border-color: var(--text-muted); color: var(--text); }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--card); border: 1px solid var(--border);
+            color: var(--text); padding: 14px 28px; border-radius: 100px;
+            font-size: 0.9rem; font-weight: 500; z-index: 999;
+            opacity: 0; transition: all 0.3s; pointer-events: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.toast-success { border-color: rgba(52,211,153,0.3); }
+        .toast.toast-error { border-color: rgba(248,113,113,0.3); }
+
+        @media (max-width: 768px) {
+            header { padding: 0 1rem; }
+            nav { display: none; }
+            .tools-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .tool-card { padding: 20px 16px; }
+            .tool-card-icon { width: 40px; height: 40px; font-size: 1rem; margin-bottom: 12px; }
+            .tool-card h3 { font-size: 0.95rem; }
+            .tool-card p { font-size: 0.78rem; }
+            .steps { grid-template-columns: 1fr; gap: 20px; }
+            .hero-stats { gap: 24px; }
+            #modal { padding: 24px 20px; }
+        }
+        @media (max-width: 480px) {
+            .tools-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-waveform-lines"></i>
+            BOT MP3
+            <span>Audio Tools</span>
+        </div>
+        <nav>
+            <a href="#tools">Tools</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" aria-label="Hero">
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fa-solid fa-bolt"></i> 100% Free, No Signup</div>
+                <h1>Transform Your <span class="accent">Audio</span> Instantly</h1>
+                <p class="hero-sub">Professional-grade audio processing right in your browser. 3D Audio, Bass Boost, 8D Audio, Slowed + Reverb, and more.</p>
+                <a href="#tools" class="hero-cta"><i class="fa-solid fa-wand-magic-sparkles"></i> Explore Tools</a>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">10+</div>
+                        <div class="hero-stat-label">Audio Tools</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">0 KB</div>
+                        <div class="hero-stat-label">Upload to Server</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">100%</div>
+                        <div class="hero-stat-label">Client-Side</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools" aria-label="Audio Tools">
+            <div class="section-title">
+                <h2>All Audio Tools</h2>
+                <p>Select a tool to get started. Everything runs locally in your browser.</p>
+            </div>
+            <div class="tools-grid" id="tools-grid"></div>
+        </section>
+
+        <section id="how-it-works" aria-label="How it works">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Three simple steps to transform your audio files.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h3>Choose a Tool</h3>
+                    <p>Pick from our collection of audio processing effects and utilities.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h3>Upload Audio</h3>
+                    <p>Drag and drop or select your audio file. Adjust settings if needed.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h3>Download Result</h3>
+                    <p>Processing happens instantly in your browser. Download your file.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>BOT MP3 &mdash; Free Online Audio Tools. All processing happens locally in your browser. No data is uploaded.</p>
+    </footer>
+
+    <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Audio Tool">
+        <div id="modal">
+            <button id="modal-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc"></p>
+            </div>
+            <div class="upload-area" id="upload-area">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <div class="upload-text">Drop your audio file here</div>
+                <div class="upload-hint">MP3, WAV, OGG, FLAC, AAC, M4A (max 50MB)</div>
+                <input type="file" id="file-input" accept="audio/*">
+            </div>
+            <div class="audio-info" id="audio-info">
+                <i class="fa-solid fa-music"></i>
+                <div>
+                    <div class="file-name" id="file-name"></div>
+                    <div id="file-details"></div>
+                </div>
+            </div>
+            <div class="waveform-wrap" id="waveform-wrap">
+                <canvas id="waveform-canvas"></canvas>
+            </div>
+            <div class="controls-area" id="controls-area"></div>
+            <button class="process-btn" id="process-btn">Process Audio</button>
+            <div class="proc-visualizer" id="proc-visualizer">
+                <canvas id="proc-canvas"></canvas>
+            </div>
+            <div class="progress-area" id="progress-area">
+                <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                <div class="progress-label"><span id="progress-text">Processing...</span><span id="progress-pct">0%</span></div>
+            </div>
+            <div class="result-area" id="result-area"></div>
+        </div>
+    </div>
+
+    <script>
+    const TOOLS = [
+        {
+            id: '3d-audio', name: '3D Audio', icon: 'fa-solid fa-cube',
+            desc: 'Add spatial depth and dimension to your audio with HRTF panning and reverb.',
+            tag: 'Spatial', type: 'audio', controls: []
+        },
+        {
+            id: 'bass-booster', name: 'Bass Booster', icon: 'fa-solid fa-drum',
+            desc: 'Enhance or reduce low frequencies for a powerful, deep bass response.',
+            tag: 'Equalizer', type: 'audio',
+            controls: [{ id: 'boost', label: 'Boost Amount', type: 'range', min: -20, max: 20, value: 12, unit: 'dB' }]
+        },
+        {
+            id: 'volume-changer', name: 'Volume Changer', icon: 'fa-solid fa-volume-high',
+            desc: 'Increase or decrease the overall volume level of your audio file.',
+            tag: 'Volume', type: 'audio',
+            controls: [{ id: 'gain', label: 'Volume', type: 'range', min: 0, max: 300, value: 150, unit: '%' }]
+        },
+        {
+            id: 'bpm-detector', name: 'BPM Detector', icon: 'fa-solid fa-gauge-high',
+            desc: 'Automatically detect the tempo (beats per minute) of any audio track.',
+            tag: 'Analysis', type: 'info', controls: []
+        },
+        {
+            id: 'converter', name: 'Converter', icon: 'fa-solid fa-arrows-rotate',
+            desc: 'Convert audio to different sample rates, bit depths, and channel layouts.',
+            tag: 'Format', type: 'audio',
+            controls: [
+                { id: 'sampleRate', label: 'Sample Rate', type: 'select', options: [
+                    { value: 8000, label: '8000 Hz' }, { value: 16000, label: '16000 Hz' },
+                    { value: 22050, label: '22050 Hz' }, { value: 44100, label: '44100 Hz' }, { value: 48000, label: '48000 Hz' }
+                ], value: 44100 },
+                { id: 'channels', label: 'Channels', type: 'select', options: [
+                    { value: 'mono', label: 'Mono' }, { value: 'stereo', label: 'Stereo' }
+                ], value: 'stereo' }
+            ]
+        },
+        {
+            id: 'downmixer', name: 'Downmixer', icon: 'fa-solid fa-compress',
+            desc: 'Convert multi-channel audio down to a clean mono signal.',
+            tag: 'Channel', type: 'audio', controls: []
+        },
+        {
+            id: 'spectrogram', name: 'Spectrogram Image', icon: 'fa-solid fa-chart-bar',
+            desc: 'Generate a colorful spectrogram image showing frequency content over time.',
+            tag: 'Visual', type: 'image', controls: []
+        },
+        {
+            id: 'slowed-reverb', name: 'Slowed + Reverb', icon: 'fa-solid fa-clock-rotate-left',
+            desc: 'Apply the popular slowed-down effect with lush reverb for a dreamy sound.',
+            tag: 'Effect', type: 'audio',
+            controls: [
+                { id: 'speed', label: 'Speed', type: 'range', min: 50, max: 100, value: 85, unit: '%' },
+                { id: 'reverb', label: 'Reverb Mix', type: 'range', min: 0, max: 100, value: 40, unit: '%' }
+            ]
+        },
+        {
+            id: '8d-audio', name: '8D Audio', icon: 'fa-solid fa-headphones',
+            desc: 'Create an immersive 8D experience with rotating spatial audio panning.',
+            tag: 'Spatial', type: 'audio',
+            controls: [{ id: 'rotSpeed', label: 'Rotation Speed', type: 'range', min: 10, max: 80, value: 30, unit: '%' }]
+        },
+        {
+            id: 'waveform-image', name: 'Waveform Image', icon: 'fa-solid fa-wave-square',
+            desc: 'Generate a clean waveform image of your audio for sharing or editing.',
+            tag: 'Visual', type: 'image', controls: []
+        }
+    ];
+
+    let currentTool = null;
+    let audioBuffer = null;
+    let uploadedFile = null;
+    let isProcessing = false;
+
+    const toolsGrid = document.getElementById('tools-grid');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const uploadArea = document.getElementById('upload-area');
+    const fileInput = document.getElementById('file-input');
+    const audioInfo = document.getElementById('audio-info');
+    const fileName = document.getElementById('file-name');
+    const fileDetails = document.getElementById('file-details');
+    const waveformWrap = document.getElementById('waveform-wrap');
+    const waveformCanvas = document.getElementById('waveform-canvas');
+    const controlsArea = document.getElementById('controls-area');
+    const processBtn = document.getElementById('process-btn');
+    const progressArea = document.getElementById('progress-area');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const progressPct = document.getElementById('progress-pct');
+    const procVisualizer = document.getElementById('proc-visualizer');
+    const procCanvas = document.getElementById('proc-canvas');
+    const resultArea = document.getElementById('result-area');
+
+    TOOLS.forEach(tool => {
+        const card = document.createElement('article');
+        card.className = 'tool-card';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Open ${tool.name}`);
+        card.innerHTML = `
+            <div class="tool-card-icon"><i class="${tool.icon}"></i></div>
+            <h3>${tool.name}</h3>
+            <p>${tool.desc}</p>
+            <div class="tool-card-tag">${tool.tag}</div>
+        `;
+        card.addEventListener('click', () => openModal(tool));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter') openModal(tool); });
+        toolsGrid.appendChild(card);
+    });
+
+    function openModal(tool) {
+        currentTool = tool;
+        audioBuffer = null;
+        uploadedFile = null;
+        isProcessing = false;
+
+        modalTitle.textContent = tool.name;
+        modalDesc.textContent = tool.desc;
+        uploadArea.style.display = '';
+        audioInfo.classList.remove('show');
+        waveformWrap.classList.remove('show');
+        controlsArea.classList.remove('show');
+        controlsArea.innerHTML = '';
+        processBtn.classList.remove('show');
+        progressArea.classList.remove('show');
+        procVisualizer.classList.remove('show');
+        resultArea.classList.remove('show');
+        resultArea.innerHTML = '';
+        fileInput.value = '';
+
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+        isProcessing = false;
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    uploadArea.addEventListener('click', () => fileInput.click());
+    uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+    uploadArea.addEventListener('drop', e => {
+        e.preventDefault();
+        uploadArea.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => { if (fileInput.files.length) handleFile(fileInput.files[0]); });
+
+    async function handleFile(file) {
+        const validTypes = ['audio/mpeg', 'audio/wav', 'audio/ogg', 'audio/flac', 'audio/aac', 'audio/mp4', 'audio/x-m4a', 'audio/webm'];
+        if (!file.type.startsWith('audio/') && !validTypes.includes(file.type)) {
+            showToast('Please select a valid audio file.', 'error');
+            return;
+        }
+        if (file.size > 50 * 1024 * 1024) {
+            showToast('File too large. Maximum size is 50MB.', 'error');
+            return;
+        }
+
+        uploadedFile = file;
+        fileName.textContent = file.name;
+
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const arrayBuf = await file.arrayBuffer();
+            audioBuffer = await ctx.decodeAudioData(arrayBuf);
+            ctx.close();
+
+            const dur = audioBuffer.duration;
+            const mins = Math.floor(dur / 60);
+            const secs = Math.floor(dur % 60);
+            fileDetails.textContent = `${audioBuffer.numberOfChannels}ch | ${audioBuffer.sampleRate}Hz | ${mins}:${secs.toString().padStart(2, '0')} | ${(file.size / 1024 / 1024).toFixed(2)}MB`;
+            audioInfo.classList.add('show');
+
+            drawWaveform(audioBuffer);
+            waveformWrap.classList.add('show');
+
+            buildControls(currentTool);
+            controlsArea.classList.add('show');
+            processBtn.classList.add('show');
+            resultArea.classList.remove('show');
+            resultArea.innerHTML = '';
+            progressArea.classList.remove('show');
+        } catch (err) {
+            showToast('Failed to decode audio file. Try a different format.', 'error');
+            console.error(err);
+        }
+    }
+
+    function drawWaveform(buffer) {
+        const canvas = waveformCanvas;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const w = rect.width, h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const data = buffer.getChannelData(0);
+        const step = Math.ceil(data.length / w);
+        const mid = h / 2;
+
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, 'rgba(232,160,32,0.3)');
+        grad.addColorStop(0.5, 'rgba(232,160,32,0.6)');
+        grad.addColorStop(1, 'rgba(232,160,32,0.3)');
+
+        ctx.fillStyle = grad;
+        for (let i = 0; i < w; i++) {
+            let min = 1, max = -1;
+            for (let j = 0; j < step; j++) {
+                const idx = i * step + j;
+                if (idx < data.length) {
+                    const val = data[idx];
+                    if (val < min) min = val;
+                    if (val > max) max = val;
+                }
+            }
+            const top = (1 + min) * mid;
+            const bottom = (1 + max) * mid;
+            ctx.fillRect(i, top, 1, Math.max(1, bottom - top));
+        }
+
+        ctx.strokeStyle = 'rgba(232,160,32,0.15)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, mid);
+        ctx.lineTo(w, mid);
+        ctx.stroke();
+    }
+
+    function buildControls(tool) {
+        controlsArea.innerHTML = '';
+        tool.controls.forEach(ctrl => {
+            const group = document.createElement('div');
+            group.className = 'control-group';
+            if (ctrl.type === 'range') {
+                group.innerHTML = `
+                    <label>${ctrl.label} <span id="val-${ctrl.id}">${ctrl.value}${ctrl.unit}</span></label>
+                    <input type="range" id="ctrl-${ctrl.id}" min="${ctrl.min}" max="${ctrl.max}" value="${ctrl.value}" step="1">
+                `;
+                controlsArea.appendChild(group);
+                const input = document.getElementById(`ctrl-${ctrl.id}`);
+                const valSpan = document.getElementById(`val-${ctrl.id}`);
+                input.addEventListener('input', () => { valSpan.textContent = input.value + ctrl.unit; });
+            } else if (ctrl.type === 'select') {
+                const opts = ctrl.options.map(o => `<option value="${o.value}" ${o.value == ctrl.value ? 'selected' : ''}>${o.label}</option>`).join('');
+                group.innerHTML = `<label>${ctrl.label}</label><select id="ctrl-${ctrl.id}">${opts}</select>`;
+                controlsArea.appendChild(group);
+            }
+        });
+    }
+
+    function getControlValue(id) {
+        const el = document.getElementById(`ctrl-${id}`);
+        if (!el) return null;
+        return el.tagName === 'SELECT' ? el.value : parseFloat(el.value);
+    }
+
+    processBtn.addEventListener('click', async () => {
+        if (!audioBuffer || isProcessing) return;
+        isProcessing = true;
+        processBtn.disabled = true;
+        resultArea.classList.remove('show');
+        resultArea.innerHTML = '';
+        progressArea.classList.add('show');
+        procVisualizer.classList.add('show');
+
+        let progressVal = 0;
+        const progressInterval = setInterval(() => {
+            progressVal = Math.min(progressVal + Math.random() * 4, 92);
+            updateProgress(progressVal);
+        }, 200);
+
+        startProcVisualizer();
+
+        try {
+            let result;
+            switch (currentTool.id) {
+                case '3d-audio': result = await process3DAudio(audioBuffer); break;
+                case 'bass-booster': result = await processBassBoost(audioBuffer, getControlValue('boost')); break;
+                case 'volume-changer': result = await processVolumeChange(audioBuffer, getControlValue('gain')); break;
+                case 'bpm-detector': result = await detectBPM(audioBuffer); break;
+                case 'converter': result = await processConverter(audioBuffer, getControlValue('sampleRate'), getControlValue('channels')); break;
+                case 'downmixer': result = await processDownmix(audioBuffer); break;
+                case 'spectrogram': result = await generateSpectrogram(audioBuffer); break;
+                case 'slowed-reverb': result = await processSlowedReverb(audioBuffer, getControlValue('speed'), getControlValue('reverb')); break;
+                case '8d-audio': result = await process8DAudio(audioBuffer, getControlValue('rotSpeed')); break;
+                case 'waveform-image': result = await generateWaveformImage(audioBuffer); break;
+                default: throw new Error('Unknown tool');
+            }
+
+            clearInterval(progressInterval);
+            updateProgress(100);
+            stopProcVisualizer();
+
+            await new Promise(r => setTimeout(r, 400));
+            progressArea.classList.remove('show');
+            procVisualizer.classList.remove('show');
+
+            showResult(result);
+        } catch (err) {
+            clearInterval(progressInterval);
+            stopProcVisualizer();
+            progressArea.classList.remove('show');
+            procVisualizer.classList.remove('show');
+            showToast('Processing failed: ' + err.message, 'error');
+            console.error(err);
+        }
+
+        isProcessing = false;
+        processBtn.disabled = false;
+    });
+
+    function updateProgress(val) {
+        progressFill.style.width = val + '%';
+        progressPct.textContent = Math.round(val) + '%';
+        progressText.textContent = val >= 100 ? 'Complete' : 'Processing...';
+    }
+
+    let procAnimId = null;
+    function startProcVisualizer() {
+        const canvas = procCanvas;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const w = rect.width, h = rect.height;
+        const bars = 60;
+        const barW = w / bars - 2;
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            const t = performance.now() / 1000;
+            for (let i = 0; i < bars; i++) {
+                const val = (Math.sin(t * 3 + i * 0.4) * 0.3 + 0.5) * (Math.sin(t * 1.7 + i * 0.2) * 0.2 + 0.6);
+                const barH = Math.max(2, val * h * 0.85);
+                const x = i * (barW + 2) + 1;
+                const y = h - barH;
+                const grad = ctx.createLinearGradient(x, y, x, h);
+                grad.addColorStop(0, 'rgba(232,160,32,0.9)');
+                grad.addColorStop(1, 'rgba(232,160,32,0.2)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(x, y, barW, barH, 2);
+                ctx.fill();
+            }
+            procAnimId = requestAnimationFrame(draw);
+        }
+        draw();
+    }
+    function stopProcVisualizer() {
+        if (procAnimId) { cancelAnimationFrame(procAnimId); procAnimId = null; }
+    }
+
+    async function process3DAudio(buffer) {
+        const ctx = new OfflineAudioContext(2, buffer.length, buffer.sampleRate);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const panner = ctx.createPanner();
+        panner.panningModel = 'HRTF';
+        panner.distanceModel = 'inverse';
+        panner.refDistance = 1;
+        panner.maxDistance = 10000;
+        panner.rolloffFactor = 1;
+        panner.coneInnerAngle = 360;
+        panner.coneOuterAngle = 360;
+        panner.positionX.value = 2;
+        panner.positionY.value = -1;
+        panner.positionZ.value = -2;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = createImpulse(ctx, 2.5, 2.5);
+
+        const dryGain = ctx.createGain(); dryGain.gain.value = 0.7;
+        const wetGain = ctx.createGain(); wetGain.gain.value = 0.3;
+
+        src.connect(panner);
+        panner.connect(dryGain);
+        panner.connect(convolver);
+        convolver.connect(wetGain);
+        dryGain.connect(ctx.destination);
+        wetGain.connect(ctx.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await ctx.startRendering(), name: '3D_Audio' };
+    }
+
+    async function processBassBoost(buffer, boostDb) {
+        const ctx = new OfflineAudioContext(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowshelf';
+        filter.frequency.value = 200;
+        filter.gain.value = boostDb;
+
+        src.connect(filter);
+        filter.connect(ctx.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await ctx.startRendering(), name: 'Bass_Boosted' };
+    }
+
+    async function processVolumeChange(buffer, volumePercent) {
+        const gain = volumePercent / 100;
+        const ctx = new OfflineAudioContext(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const gainNode = ctx.createGain();
+        gainNode.gain.value = gain;
+
+        src.connect(gainNode);
+        gainNode.connect(ctx.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await ctx.startRendering(), name: 'Volume_Changed' };
+    }
+
+    async function detectBPM(buffer) {
+        const monoLen = buffer.length;
+        const offline = new OfflineAudioContext(1, monoLen, buffer.sampleRate);
+        const src = offline.createBufferSource();
+        src.buffer = buffer;
+        const lowpass = offline.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.value = 150;
+        src.connect(lowpass);
+        lowpass.connect(offline.destination);
+        src.start(0);
+        const filtered = await offline.startRendering();
+        const data = filtered.getChannelData(0);
+
+        const winSize = Math.floor(buffer.sampleRate * 0.02);
+        const hopSize = Math.floor(winSize / 2);
+        const energies = [];
+        for (let i = 0; i < data.length - winSize; i += hopSize) {
+            let sum = 0;
+            for (let j = 0; j < winSize; j++) sum += data[i + j] * data[i + j];
+            energies.push(sum / winSize);
+        }
+
+        const threshold = Math.max(...energies) * 0.55;
+        const minDist = Math.floor(60 * buffer.sampleRate / hopSize / 180);
+        const peaks = [];
+        for (let i = 1; i < energies.length - 1; i++) {
+            if (energies[i] > energies[i - 1] && energies[i] > energies[i + 1] && energies[i] > threshold) {
+                if (peaks.length === 0 || i - peaks[peaks.length - 1] >= minDist) {
+                    peaks.push(i);
+                }
+            }
+        }
+
+        if (peaks.length < 2) return { type: 'info', bpm: 0, name: 'BPM' };
+
+        const intervals = [];
+        for (let i = 1; i < peaks.length; i++) intervals.push(peaks[i] - peaks[i - 1]);
+        const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+        let bpm = Math.round((buffer.sampleRate / hopSize) * 60 / avgInterval);
+
+        while (bpm > 180) bpm = Math.round(bpm / 2);
+        while (bpm < 60 && bpm > 0) bpm = Math.round(bpm * 2);
+        return { type: 'info', bpm, name: 'BPM' };
+    }
+
+    async function processConverter(buffer, sampleRate, channels) {
+        const numCh = channels === 'mono' ? 1 : 2;
+        const offline = new OfflineAudioContext(numCh, Math.ceil(buffer.length * sampleRate / buffer.sampleRate), sampleRate);
+        const src = offline.createBufferSource();
+        src.buffer = buffer;
+        src.connect(offline.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await offline.startRendering(), name: 'Converted' };
+    }
+
+    async function processDownmix(buffer) {
+        const offline = new OfflineAudioContext(1, buffer.length, buffer.sampleRate);
+        const src = offline.createBufferSource();
+        src.buffer = buffer;
+        src.connect(offline.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await offline.startRendering(), name: 'Downmixed' };
+    }
+
+    async function generateSpectrogram(buffer) {
+        const fftSize = 2048;
+        const numSlices = Math.min(500, Math.floor(buffer.duration * 50));
+        const hopLen = Math.floor(buffer.length / numSlices);
+        const canvas = document.createElement('canvas');
+        const numBins = fftSize / 2;
+        canvas.width = numSlices;
+        canvas.height = numBins;
+        const ctx = canvas.getContext('2d');
+        const imgData = ctx.createImageData(numSlices, numBins);
+        const data = buffer.getChannelData(0);
+
+        const allMags = [];
+        let globalMax = 0;
+        for (let s = 0; s < numSlices; s++) {
+            const start = s * hopLen;
+            const slice = new Float32Array(fftSize);
+            for (let i = 0; i < fftSize && start + i < data.length; i++) {
+                const w = 0.5 * (1 - Math.cos(2 * Math.PI * i / (fftSize - 1)));
+                slice[i] = data[start + i] * w;
+            }
+            const mags = fft(slice);
+            allMags.push(mags);
+            for (let i = 0; i < mags.length; i++) if (mags[i] > globalMax) globalMax = mags[i];
+        }
+
+        for (let s = 0; s < numSlices; s++) {
+            for (let b = 0; b < numBins; b++) {
+                const val = globalMax > 0 ? allMags[s][b] / globalMax : 0;
+                const [r, g, bl] = spectrogramColor(val);
+                const idx = (numBins - 1 - b) * numSlices + s;
+                imgData.data[idx * 4] = r;
+                imgData.data[idx * 4 + 1] = g;
+                imgData.data[idx * 4 + 2] = bl;
+                imgData.data[idx * 4 + 3] = 255;
+            }
+        }
+        ctx.putImageData(imgData, 0, 0);
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = Math.max(numSlices, 800);
+        outCanvas.height = 300;
+        const octx = outCanvas.getContext('2d');
+        octx.imageSmoothingEnabled = true;
+        octx.drawImage(canvas, 0, 0, outCanvas.width, outCanvas.height);
+        return { type: 'image', canvas: outCanvas, name: 'Spectrogram' };
+    }
+
+    function fft(real) {
+        const n = real.length;
+        const mag = new Float32Array(n / 2);
+        for (let k = 0; k < n / 2; k++) {
+            let re = 0, im = 0;
+            for (let i = 0; i < n; i++) {
+                const angle = -2 * Math.PI * k * i / n;
+                re += real[i] * Math.cos(angle);
+                im += real[i] * Math.sin(angle);
+            }
+            mag[k] = Math.sqrt(re * re + im * im) / n;
+        }
+        return mag;
+    }
+
+    function spectrogramColor(t) {
+        t = Math.max(0, Math.min(1, t));
+        if (t < 0.15) {
+            const s = t / 0.15;
+            return [Math.floor(s * 20), 0, Math.floor(s * 80)];
+        } else if (t < 0.3) {
+            const s = (t - 0.15) / 0.15;
+            return [Math.floor(20 + s * 0), Math.floor(s * 120), Math.floor(80 + s * 120)];
+        } else if (t < 0.5) {
+            const s = (t - 0.3) / 0.2;
+            return [Math.floor(20 + s * 20), Math.floor(120 + s * 135), Math.floor(200 - s * 150)];
+        } else if (t < 0.7) {
+            const s = (t - 0.5) / 0.2;
+            return [Math.floor(40 + s * 200), Math.floor(255 - s * 40), Math.floor(50 - s * 50)];
+        } else if (t < 0.9) {
+            const s = (t - 0.7) / 0.2;
+            return [Math.floor(240 + s * 15), Math.floor(215 - s * 160), 0];
+        } else {
+            const s = (t - 0.9) / 0.1;
+            return [255, Math.floor(55 + s * 200), Math.floor(s * 200)];
+        }
+    }
+
+    async function processSlowedReverb(buffer, speedPercent, reverbPercent) {
+        const speedFactor = speedPercent / 100;
+        const reverbMix = reverbPercent / 100;
+        const outputLen = Math.ceil(buffer.length / speedFactor);
+        const ctx = new OfflineAudioContext(2, outputLen, buffer.sampleRate);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.playbackRate.value = speedFactor;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = createImpulse(ctx, 3.5, 3);
+
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = 1 - reverbMix * 0.5;
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = reverbMix;
+
+        src.connect(dryGain);
+        src.connect(convolver);
+        convolver.connect(wetGain);
+        dryGain.connect(ctx.destination);
+        wetGain.connect(ctx.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await ctx.startRendering(), name: 'Slowed_Reverb' };
+    }
+
+    async function process8DAudio(buffer, rotSpeedPercent) {
+        const rotSpeed = rotSpeedPercent / 100;
+        const ctx = new OfflineAudioContext(2, buffer.length, buffer.sampleRate);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+
+        const panner = ctx.createPanner();
+        panner.panningModel = 'HRTF';
+        panner.distanceModel = 'inverse';
+        panner.refDistance = 1;
+        panner.maxDistance = 10000;
+        panner.rolloffFactor = 1;
+        panner.coneInnerAngle = 360;
+        panner.coneOuterAngle = 360;
+
+        const radius = 2;
+        const duration = buffer.duration;
+        const steps = 200;
+        const stepTime = duration / steps;
+
+        for (let i = 0; i <= steps; i++) {
+            const t = i * stepTime;
+            const angle = rotSpeed * 2 * Math.PI * t;
+            const x = radius * Math.cos(angle);
+            const z = radius * Math.sin(angle);
+            panner.positionX.setValueAtTime(x, t);
+            panner.positionZ.setValueAtTime(z, t);
+        }
+
+        src.connect(panner);
+        panner.connect(ctx.destination);
+        src.start(0);
+        return { type: 'audio', buffer: await ctx.startRendering(), name: '8D_Audio' };
+    }
+
+    async function generateWaveformImage(buffer) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 400;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#0a0a14';
+        ctx.fillRect(0, 0, 1200, 400);
+
+        ctx.strokeStyle = 'rgba(232,160,32,0.06)';
+        ctx.lineWidth = 1;
+        for (let y = 0; y < 400; y += 40) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke();
+        }
+        for (let x = 0; x < 1200; x += 60) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 400); ctx.stroke();
+        }
+
+        ctx.strokeStyle = 'rgba(232,160,32,0.15)';
+        ctx.beginPath(); ctx.moveTo(0, 200); ctx.lineTo(1200, 200); ctx.stroke();
+
+        const data = buffer.getChannelData(0);
+        const step = Math.ceil(data.length / 1200);
+        const mid = 200;
+
+        const grad = ctx.createLinearGradient(0, 0, 1200, 0);
+        grad.addColorStop(0, 'rgba(232,160,32,0.5)');
+        grad.addColorStop(0.3, 'rgba(232,160,32,0.9)');
+        grad.addColorStop(0.7, 'rgba(232,160,32,0.9)');
+        grad.addColorStop(1, 'rgba(232,160,32,0.5)');
+
+        ctx.fillStyle = grad;
+        for (let i = 0; i < 1200; i++) {
+            let min = 1, max = -1;
+            for (let j = 0; j < step; j++) {
+                const idx = i * step + j;
+                if (idx < data.length) {
+                    if (data[idx] < min) min = data[idx];
+                    if (data[idx] > max) max = data[idx];
+                }
+            }
+            const top = (1 + min) * mid;
+            const bottom = (1 + max) * mid;
+            ctx.fillRect(i, top, 1, Math.max(1, bottom - top));
+        }
+
+        ctx.globalCompositeOperation = 'screen';
+        ctx.filter = 'blur(4px)';
+        ctx.fillStyle = 'rgba(232,160,32,0.15)';
+        for (let i = 0; i < 1200; i++) {
+            let min = 1, max = -1;
+            for (let j = 0; j < step; j++) {
+                const idx = i * step + j;
+                if (idx < data.length) {
+                    if (data[idx] < min) min = data[idx];
+                    if (data[idx] > max) max = data[idx];
+                }
+            }
+            const top = (1 + min) * mid;
+            const bottom = (1 + max) * mid;
+            ctx.fillRect(i, top, 1, Math.max(1, bottom - top));
+        }
+        ctx.filter = 'none';
+        ctx.globalCompositeOperation = 'source-over';
+
+        return { type: 'image', canvas, name: 'Waveform' };
+    }
+
+    function createImpulse(ctx, duration, decay) {
+        const len = Math.floor(ctx.sampleRate * duration);
+        const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+            const d = impulse.getChannelData(ch);
+            for (let i = 0; i < len; i++) {
+                d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+            }
+        }
+        return impulse;
+    }
+
+    /* ===== MP3 Encoder using lamejs ===== */
+    function encodeMP3(buffer) {
+        const numCh = buffer.numberOfChannels;
+        const sr = buffer.sampleRate;
+        const kbps = 128;
+        const mp3encoder = new lamejs.Mp3Encoder(numCh, sr, kbps);
+        const mp3Data = [];
+        const sampleBlockSize = 1152;
+
+        const left = float32ToInt16(buffer.getChannelData(0));
+        const right = numCh > 1 ? float32ToInt16(buffer.getChannelData(1)) : null;
+
+        for (let i = 0; i < left.length; i += sampleBlockSize) {
+            const leftChunk = left.subarray(i, i + sampleBlockSize);
+            const rightChunk = right ? right.subarray(i, i + sampleBlockSize) : null;
+            let mp3buf;
+            if (rightChunk) {
+                mp3buf = mp3encoder.encodeBuffer(leftChunk, rightChunk);
+            } else {
+                mp3buf = mp3encoder.encodeBuffer(leftChunk);
+            }
+            if (mp3buf.length > 0) mp3Data.push(mp3buf);
+        }
+
+        const end = mp3encoder.flush();
+        if (end.length > 0) mp3Data.push(end);
+
+        return new Blob(mp3Data, { type: 'audio/mp3' });
+    }
+
+    function float32ToInt16(float32Array) {
+        const int16 = new Int16Array(float32Array.length);
+        for (let i = 0; i < float32Array.length; i++) {
+            const s = Math.max(-1, Math.min(1, float32Array[i]));
+            int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+        return int16;
+    }
+
+    function showResult(result) {
+        resultArea.innerHTML = '';
+        resultArea.classList.add('show');
+
+        if (result.type === 'info') {
+            const bpmVal = result.bpm > 0 ? result.bpm : 'N/A';
+            resultArea.innerHTML = `
+                <div class="bpm-display">${bpmVal}</div>
+                <div class="bpm-label">Beats Per Minute</div>
+            `;
+        } else if (result.type === 'image') {
+            const img = result.canvas.toDataURL('image/png');
+            resultArea.innerHTML = `
+                <img src="${img}" alt="${result.name}" class="result-image">
+                <div>
+                    <button class="download-btn" onclick="downloadImage('${img}', '${result.name}')">
+                        <i class="fa-solid fa-download"></i> Download PNG
+                    </button>
+                    <button class="reset-btn" onclick="resetModal()"><i class="fa-solid fa-arrow-rotate-left"></i> New File</button>
+                </div>
+            `;
+        } else if (result.type === 'audio') {
+            const blob = encodeMP3(result.buffer);
+            const url = URL.createObjectURL(blob);
+            const sizeMB = (blob.size / 1024 / 1024).toFixed(2);
+            resultArea.innerHTML = `
+                <audio controls src="${url}" style="width:100%;margin-bottom:16px;border-radius:8px;"></audio>
+                <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px;">${result.buffer.numberOfChannels}ch | ${result.buffer.sampleRate}Hz | MP3 128kbps | ${sizeMB}MB</div>
+                <div>
+                    <button class="download-btn" onclick="downloadBlob('${url}', '${result.name}.mp3')">
+                        <i class="fa-solid fa-download"></i> Download MP3
+                    </button>
+                    <button class="reset-btn" onclick="resetModal()"><i class="fa-solid fa-arrow-rotate-left"></i> New File</button>
+                </div>
+            `;
+        }
+    }
+
+    function downloadBlob(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Download started!', 'success');
+    }
+
+    function downloadImage(dataUrl, name) {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = name + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Image downloaded!', 'success');
+    }
+
+    function resetModal() {
+        if (currentTool) openModal(currentTool);
+    }
+
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    (function initHeroCanvas() {
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, dpr;
+
+        function resize() {
+            dpr = window.devicePixelRatio || 1;
+            w = canvas.parentElement.clientWidth;
+            h = canvas.parentElement.clientHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.scale(dpr, dpr);
+        }
+        resize();
+        window.addEventListener('resize', () => { ctx.setTransform(1,0,0,1,0,0); resize(); });
+
+        const bars = 70;
+        const barW = 4;
+        const gap = 3;
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            const totalW = bars * (barW + gap);
+            const startX = (w - totalW) / 2;
+            const t = performance.now() / 1000;
+
+            for (let i = 0; i < bars; i++) {
+                const freq1 = 0.6 + i * 0.04;
+                const freq2 = 1.2 + i * 0.02;
+                const val = (Math.sin(t * freq1 + i * 0.3) * 0.3 + 0.5) *
+                            (Math.sin(t * freq2 + i * 0.15) * 0.2 + 0.65) *
+                            (0.3 + 0.7 * Math.sin(i / bars * Math.PI));
+                const barH = Math.max(3, val * h * 0.45);
+                const x = startX + i * (barW + gap);
+                const y = h / 2 - barH / 2;
+
+                const grad = ctx.createLinearGradient(x, y, x, y + barH);
+                grad.addColorStop(0, 'rgba(232,160,32,0.05)');
+                grad.addColorStop(0.5, 'rgba(232,160,32,0.2)');
+                grad.addColorStop(1, 'rgba(232,160,32,0.05)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(x, y, barW, barH, 2);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+    })();
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.tool-card, .step').forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity 0.5s ${i * 0.05}s, transform 0.5s ${i * 0.05}s`;
+        observer.observe(el);
+    });
+
+    window.addEventListener('resize', () => {
+        if (audioBuffer && waveformWrap.classList.contains('show')) drawWaveform(audioBuffer);
+    });
+    </script>
+</body>
+</html>
